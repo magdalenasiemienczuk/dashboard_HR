@@ -64,7 +64,22 @@
     .tdzial-table tr{border-bottom:1px solid #F1F5F9}
     .tdzial-table tr:last-child{border-bottom:none}
     .tdzial-cel{font-size:8px;color:#888;text-align:right;margin-top:5px}
-    </style>
+    
+  /* Zatrudnienie i dostępność */
+  .zt-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .zt-sum{font-size:12px;color:#555}
+  .zt-sum strong{color:#1a1a1a}
+  .zt-row{display:grid;grid-template-columns:150px 44px 52px 58px 1fr 74px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #F1F5F9;font-size:12px}
+  .zt-row:last-child{border-bottom:none}
+  .zt-row.zt-th{font-size:10px;color:#888;font-weight:600;border-bottom:1px solid #E2E8F0;padding-top:0}
+  .zt-row.zt-tot{font-weight:600;border-top:1px solid #E2E8F0}
+  .zt-num{text-align:right}
+  .zt-track{display:flex;height:14px;border-radius:3px;overflow:hidden;background:#f5f5f5}
+  .zt-track span{height:100%}
+  .zt-dost{text-align:right;color:#333}
+  .zt-dost small{color:#999;font-weight:400}
+  @media(max-width:680px){.zt-row{grid-template-columns:110px 34px 40px 48px 1fr;font-size:11px}.zt-row>.zt-dost{display:none}}
+</style>
 </head>
 <body>
 
@@ -74,7 +89,7 @@
   <div class="header">
     <div>
       <h1>Absencja – Pion Produkcji</h1>
-      <div class="subtitle">Wskaźniki: <strong>Sty–27 lis 2026</strong> · T48 (23–27 lis) ostatni pełny tydzień · T49 w toku — pominięty · Tylko UoP · bez agencji/zleceń</div>
+      <div class="subtitle">Wskaźniki: <strong>Sty–27 lis 2026</strong> · T48 (23–27 lis) ostatni pełny tydzień · T49 w toku — pominięty · Absencja i koszty: tylko UoP · Agencja pokazana tylko w zatrudnieniu</div>
     </div>
     <span class="badge">Dane 30.11.2026</span>
   </div>
@@ -87,6 +102,7 @@
     <div class="kpi warn"><div class="kpi-label">CHZ – koszt pracodawcy</div><div class="kpi-val">3 835 dni</div><div class="kpi-sub">1 380 600 zł · sty–27 lis 2026 (T48)</div></div>
     <div class="kpi info"><div class="kpi-label">KW – stacja krwi</div><div class="kpi-val">880 dni</div><div class="kpi-sub">316 800 zł · sty–27 lis 2026 (T48)</div></div>
     <div class="kpi money"><div class="kpi-label">Koszt CHZ+KW łącznie</div><div class="kpi-val">1 697 400 zł</div><div class="kpi-sub">sty–27 lis 2026 (T48)</div></div>
+    <div class="kpi info"><div class="kpi-label">Zatrudnienie (27.11)</div><div class="kpi-val">412 UoP</div><div class="kpi-sub">+ 25 agencja (5.7%) · dostępnych śr. 377 os.</div></div>
   </div>
 
   <!-- ROCZNIE -->
@@ -188,6 +204,22 @@
         </tbody>
       </table>
       <div class="tdzial-cel">cel: 12% · lista 30.11.2026 · *T32–T33 = przerwa urlopowa, abs. ~82%, choroba ~3,5%</div>
+    </div>
+  </div>
+
+  <!-- ZATRUDNIENIE I DOSTĘPNOŚĆ -->
+  <div class="panel" style="margin-top:12px">
+    <div class="zt-head">
+      <div class="sec" style="margin:0">Zatrudnienie i dostępność per dział — stan 27.11.2026, absencja T48 (23–27 lis)</div>
+      <div class="zt-sum" id="zt-sum"></div>
+    </div>
+    <div class="zt-row zt-th"><span>Dział</span><span class="zt-num">UoP</span><span class="zt-num">Agencja</span><span class="zt-num">Abs. T48</span><span>Średnio w tygodniu</span><span class="zt-num zt-dost">Dostępni</span></div>
+    <div id="zt-rows"></div>
+    <div class="legend" style="margin-top:8px">
+      <span><span class="dot" style="background:#3A7BD5"></span>Obecni UoP</span>
+      <span><span class="dot" style="background:#F2B8B5"></span>Nieobecni UoP (absencja T48)</span>
+      <span><span class="dot" style="background:#9B7FCC"></span>Agencja / zlecenia</span>
+      <span style="color:#888">Dostępni = UoP × (1 − absencja) + agencja · absencja liczona tylko dla UoP</span>
     </div>
   </div>
 
@@ -300,6 +332,28 @@ new Chart(document.getElementById("weekChart"),{type:"bar",
     scales:{x:{ticks:{font:{size:8.5},color:tc,maxRotation:0},grid:{display:false}},
       y:{min:0,max:55,ticks:{callback:v=>v+"%",font:{size:10},color:tc},grid:{color:gc}}}}
 });
+
+// ===== ZATRUDNIENIE I DOSTĘPNOŚĆ (stan na ostatni dzień tygodnia, absencja ostatniego pełnego tygodnia) =====
+const ZATR=[{"n": "Obróbka skrawaniem", "uop": 55, "ag": 0, "abs": 22.2}, {"n": "OWP", "uop": 39, "ag": 1, "abs": 20.5}, {"n": "Spawalnia", "uop": 95, "ag": 8, "abs": 16.6}, {"n": "Logistyka", "uop": 76, "ag": 5, "abs": 13.4}, {"n": "Roboty spawalnicze", "uop": 24, "ag": 1, "abs": 11.7}, {"n": "Montaż", "uop": 80, "ag": 4, "abs": 9.2}, {"n": "Malarnia", "uop": 43, "ag": 6, "abs": 8.8}];
+(function(){
+  const col=v=>v>=20?"#E24B4A":v>=15?"#EF9F27":v>=12?"#C9A227":"#70AD47";
+  const maxHC=Math.max(...ZATR.map(r=>r.uop+r.ag));
+  let U=0,A=0,D=0,N=0;
+  const row=(r,tot)=>{
+    const ob=r.uop*(1-r.abs/100), nb=r.uop-ob, d=ob+r.ag, hc=r.uop+r.ag, sc=tot?100/hc:100/maxHC;
+    return `<div class="zt-row${tot?" zt-tot":""}"><span>${r.n}</span><span class="zt-num">${r.uop}</span><span class="zt-num">${r.ag||"–"}</span>`+
+      `<span class="zt-num" style="color:${col(r.abs)};font-weight:700">${r.abs.toFixed(1)}%</span>`+
+      `<span class="zt-track" title="Obecni UoP: ${ob.toFixed(0)} · nieobecni UoP: ${nb.toFixed(0)} · agencja: ${r.ag}">`+
+      `<span style="width:${ob*sc}%;background:#3A7BD5"></span><span style="width:${nb*sc}%;background:#F2B8B5"></span><span style="width:${r.ag*sc}%;background:#9B7FCC"></span></span>`+
+      `<span class="zt-dost"><strong>${Math.round(d)}</strong> <small>/ ${hc}</small></span></div>`;
+  };
+  let h="";
+  ZATR.forEach(r=>{h+=row(r,false);U+=r.uop;A+=r.ag;D+=r.uop*(1-r.abs/100)+r.ag;N+=r.uop*r.abs/100;});
+  const absT=14.6;
+  h+=row({n:"Pion Produkcji",uop:U,ag:A,abs:absT},true);
+  document.getElementById("zt-rows").innerHTML=h;
+  document.getElementById("zt-sum").innerHTML=`<strong>${U}</strong> UoP + <strong>${A}</strong> agencja (${(A/(U+A)*100).toFixed(1)}%) · dostępnych średnio <strong>${Math.round(D)}</strong> z ${U+A} os. (${(D/(U+A)*100).toFixed(0)}%)`;
+})();
 </script>
 </body>
 </html>
