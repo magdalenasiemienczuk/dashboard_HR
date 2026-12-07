@@ -12,18 +12,18 @@
   h1{font-size:18px;font-weight:600;margin-bottom:4px}
   .subtitle{font-size:12px;color:#666;margin-bottom:12px}
   .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-  .badge{background:#6B3FA0;color:#fff;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:500;align-self:flex-start}
-  .note{background:#FFF8E1;border:0.5px solid #F0B429;border-radius:8px;padding:8px 14px;font-size:11px;color:#7A4E00;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .badge{background:#2E6B35;color:#fff;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:500;align-self:flex-start}
+  .note{background:#F3F7F3;border:0.5px solid #D3E3D4;border-radius:8px;padding:8px 14px;font-size:11px;color:#3C5A41;margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:14px}
   .kpi{background:#fff;border-radius:8px;padding:12px 14px;border:0.5px solid #e0e0e0}
   .kpi-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
   .kpi-val{font-size:22px;font-weight:600;line-height:1.1}
   .kpi-sub{font-size:11px;color:#888;margin-top:4px}
-  .kpi.danger .kpi-val{color:#A32D2D}
-  .kpi.warn .kpi-val{color:#854F0B}
-  .kpi.info .kpi-val{color:#185FA5}
-  .kpi.money .kpi-val{color:#6B3FA0}
-  .rocznie{background:linear-gradient(135deg,#2E1760,#6B3FA0);border-radius:10px;padding:18px 22px;display:flex;align-items:center;gap:24px;margin-bottom:14px;flex-wrap:wrap}
+  .kpi.danger .kpi-val{color:#1F2A24}
+  .kpi.warn .kpi-val{color:#1F2A24}
+  .kpi.info .kpi-val{color:#1F2A24}
+  .kpi.money .kpi-val{color:#1F2A24}
+  .rocznie{background:linear-gradient(135deg,#1E4A25,#2E6B35);border-radius:10px;padding:18px 22px;display:flex;align-items:center;gap:24px;margin-bottom:14px;flex-wrap:wrap}
   .rocznie-main{flex:1;min-width:200px}
   .rocznie-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.6);margin-bottom:6px}
   .rocznie-val{font-size:34px;font-weight:700;color:#fff;line-height:1.1}
@@ -46,7 +46,7 @@
   .legend span{display:flex;align-items:center;gap:4px}
   .dot{display:inline-block;width:9px;height:9px;border-radius:2px}
   .barometr-note{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-  .maj-tag{font-size:10px;color:#7A4E00;background:#FFF8E1;padding:2px 8px;border-radius:3px}
+  .maj-tag{font-size:10px;color:#3C5A41;background:#F3F7F3;padding:2px 8px;border-radius:3px}
   .footer{margin-top:14px;text-align:center;font-size:10px;color:#aaa}
   .donut-row{display:grid;grid-template-columns:130px 1fr;gap:0 16px;align-items:center}
   .donut-legend{font-size:12px;display:flex;flex-direction:column;gap:7px}
@@ -55,7 +55,7 @@
   .koszt-total-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
     
     /* Tabelka T23/T24 per dział przy barometrze */
-    .tdzial-title{font-size:10px;font-weight:700;color:#1E2761;margin-bottom:6px;letter-spacing:.3px}
+    .tdzial-title{font-size:10px;font-weight:700;color:#2E6B35;margin-bottom:6px;letter-spacing:.3px}
     .tdzial-table{width:100%;border-collapse:collapse;font-size:10px}
     .tdzial-table th{text-align:right;color:#888;font-weight:600;font-size:9px;padding:2px 6px 4px;border-bottom:1px solid #E2E8F0}
     .tdzial-table th:first-child{text-align:left}
@@ -125,21 +125,20 @@
       <div class="sec">Absencja wg działu — sty–4 gru 2026 (T49)</div>
       <div id="bary-dzial"></div>
       <div class="legend">
-        <span><span class="dot" style="background:#E24B4A"></span>≥20%</span>
-        <span><span class="dot" style="background:#EF9F27"></span>15–19%</span>
-        <span><span class="dot" style="background:#FFD966"></span>10–14%</span>
-        <span><span class="dot" style="background:#70AD47"></span>&lt;10%</span>
+        <span><span class="dot" style="background:#419548"></span>≤12% (cel)</span>
+        <span><span class="dot" style="background:#E0A096"></span>12–15% (powyżej celu)</span>
+        <span><span class="dot" style="background:#B5443A"></span>≥15% (alarm)</span>
       </div>
     </div>
     <div class="panel">
       <div class="sec">Trend miesięczny (sty–4 gru 2026 (T49))</div>
       <div style="position:relative;height:190px"><canvas id="trendChart"></canvas></div>
       <div class="legend">
-        <span><span style="display:inline-block;width:14px;height:2px;background:#C0392B;vertical-align:middle"></span>Absencja %</span>
-        <span><span style="display:inline-block;width:14px;height:2px;background:#E67E22;vertical-align:middle;border-top:2px dashed #E67E22"></span>Choroba %</span>
-        <span style="font-size:10px;color:#555">🟢 punkt = cel osiągnięty · 🔴 punkt = powyżej celu</span>
-        <span><span style="display:inline-block;width:14px;height:2px;background:#9B7FCC;vertical-align:middle;border-top:2px dashed #9B7FCC"></span>Czerwiec (dane T26)</span>
-        <span><span style="display:inline-block;width:14px;height:2px;background:#AAAAAA;vertical-align:middle"></span>Cel 12% / 6%</span>
+        <span><span style="display:inline-block;width:14px;height:2px;background:#2E6B35;vertical-align:middle"></span>Absencja %</span>
+        <span><span style="display:inline-block;width:14px;height:2px;background:none;vertical-align:middle;border-top:2px dashed #7DB882"></span>Choroba %</span>
+        <span style="font-size:10px;color:#555"><span style="color:#B5443A;font-weight:600">●</span> punkt = powyżej celu</span>
+        <span><span style="display:inline-block;width:14px;height:2px;background:none;vertical-align:middle;border-top:2px dashed #B9DDBB"></span>Czerwiec (dane T26)</span>
+        <span><span style="display:inline-block;width:14px;height:2px;background:none;vertical-align:middle;border-top:1px dashed #6B7785"></span>Cel 12% / 6%</span>
         
       </div>
     </div>
@@ -152,11 +151,11 @@
       <div class="donut-row">
         <div style="position:relative;width:130px;height:130px"><canvas id="donut"></canvas></div>
         <div class="donut-legend">
-          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#3A7BD5"></span>Urlop wypoczynkowy</span><strong>39.6%</strong></div>
-          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#8B0000"></span>Choroba CHZ</span><strong>24.8%</strong></div>
-          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#E24B4A"></span>Choroba ZUS</span><strong>19.4%</strong></div>
-          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#E67E22"></span>Krew (KW)</span><strong>6.2%</strong></div>
-          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#95A5A6"></span>Pozostałe</span><strong>9.9%</strong></div>
+          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#2E6B35"></span>Urlop wypoczynkowy</span><strong>39.6%</strong></div>
+          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#419548"></span>Choroba CHZ</span><strong>24.8%</strong></div>
+          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#7DB882"></span>Choroba ZUS</span><strong>19.4%</strong></div>
+          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#B9DDBB"></span>Krew (KW)</span><strong>6.2%</strong></div>
+          <div class="donut-item"><span style="display:flex;align-items:center;gap:5px"><span class="dot" style="background:#E1E5EA"></span>Pozostałe</span><strong>9.9%</strong></div>
         </div>
       </div>
     </div>
@@ -164,11 +163,11 @@
       <div class="sec">Koszt CHZ + KW wg działu — sty–4 gru 2026 (T49) (zł)</div>
       <div id="bary-koszt"></div>
       <div class="koszt-total">
-        <div class="koszt-total-row"><span style="color:#888">RAZEM Pion Produkcji · sty–4 gru 2026 (T49)</span><strong style="color:#6B3FA0">1 718 280 zł</strong></div>
+        <div class="koszt-total-row"><span style="color:#888">RAZEM Pion Produkcji · sty–4 gru 2026 (T49)</span><strong style="color:#1F2A24">1 718 280 zł</strong></div>
       </div>
       <div class="legend" style="margin-top:4px">
-        <span><span class="dot" style="background:#6B3FA0"></span>CHZ – 1 399 320 zł</span>
-        <span><span class="dot" style="background:#E8337C"></span>KW – 318 960 zł</span>
+        <span><span class="dot" style="background:#2E6B35"></span>CHZ – 1 399 320 zł</span>
+        <span><span class="dot" style="background:#7DB882"></span>KW – 318 960 zł</span>
       </div>
     </div>
   </div>
@@ -182,11 +181,11 @@
       </div>
       <div style="position:relative;height:145px"><canvas id="weekChart"></canvas></div>
       <div class="legend" style="margin-top:6px">
-        <span><span class="dot" style="background:#E24B4A"></span>≥25%</span>
-        <span><span class="dot" style="background:#EF9F27"></span>15–24%</span>
-        <span><span class="dot" style="background:#F9C74F"></span>12–14%</span>
-        <span><span class="dot" style="background:#70AD47"></span>&lt;12%</span>
-        <span><span class="dot" style="background:#CCCCCC"></span>T01/T18/T23 – skrócone</span>
+        <span><span class="dot" style="background:#419548"></span>≤12% (cel)</span>
+        <span><span class="dot" style="background:#E0A096"></span>12–15%</span>
+        <span><span class="dot" style="background:#B5443A"></span>≥15%</span>
+        <span><span class="dot" style="background:#C3C8CE"></span>tydzień skrócony / przerwa urlopowa</span>
+        <span><span style="display:inline-block;width:14px;border-top:2px dashed #6B7785;vertical-align:middle"></span> cel 12%</span>
       </div>
     </div>
     <div class="panel">
@@ -194,13 +193,13 @@
       <table class="tdzial-table">
         <thead><tr><th>Dział</th><th>T48</th><th>T49</th></tr></thead>
         <tbody>
-          <tr><td class="td-name">Spawalnia</td><td class="td-val" style="color:#EF9F27;font-weight:700">16.6%</td><td class="td-val" style="color:#EF9F27;font-weight:700">17.7%</td></tr>
-          <tr><td class="td-name">Roboty spawalnicze</td><td class="td-val" style="color:#70AD47;font-weight:700">11.7%</td><td class="td-val" style="color:#EF9F27;font-weight:700">17.5%</td></tr>
-          <tr><td class="td-name">Obróbka skrawaniem</td><td class="td-val" style="color:#E24B4A;font-weight:700">22.2%</td><td class="td-val" style="color:#EF9F27;font-weight:700">17.1%</td></tr>
-          <tr><td class="td-name">Montaż</td><td class="td-val" style="color:#70AD47;font-weight:700">9.2%</td><td class="td-val" style="color:#EF9F27;font-weight:700">15.5%</td></tr>
-          <tr><td class="td-name">Malarnia</td><td class="td-val" style="color:#70AD47;font-weight:700">8.8%</td><td class="td-val" style="color:#70AD47;font-weight:700">11.6%</td></tr>
-          <tr><td class="td-name">OWP</td><td class="td-val" style="color:#E24B4A;font-weight:700">20.5%</td><td class="td-val" style="color:#70AD47;font-weight:700">9.4%</td></tr>
-          <tr><td class="td-name">Logistyka</td><td class="td-val" style="color:#F9C74F;font-weight:700">13.4%</td><td class="td-val" style="color:#70AD47;font-weight:700">3.4%</td></tr>
+          <tr><td class="td-name">Spawalnia</td><td class="td-val" style="color:#B5443A;font-weight:700">16.6%</td><td class="td-val" style="color:#B5443A;font-weight:700">17.7%</td></tr>
+          <tr><td class="td-name">Roboty spawalnicze</td><td class="td-val" style="color:#2B3440;font-weight:500">11.7%</td><td class="td-val" style="color:#B5443A;font-weight:700">17.5%</td></tr>
+          <tr><td class="td-name">Obróbka skrawaniem</td><td class="td-val" style="color:#B5443A;font-weight:700">22.2%</td><td class="td-val" style="color:#B5443A;font-weight:700">17.1%</td></tr>
+          <tr><td class="td-name">Montaż</td><td class="td-val" style="color:#2B3440;font-weight:500">9.2%</td><td class="td-val" style="color:#B5443A;font-weight:700">15.5%</td></tr>
+          <tr><td class="td-name">Malarnia</td><td class="td-val" style="color:#2B3440;font-weight:500">8.8%</td><td class="td-val" style="color:#2B3440;font-weight:500">11.6%</td></tr>
+          <tr><td class="td-name">OWP</td><td class="td-val" style="color:#B5443A;font-weight:700">20.5%</td><td class="td-val" style="color:#2B3440;font-weight:500">9.4%</td></tr>
+          <tr><td class="td-name">Logistyka</td><td class="td-val" style="color:#C0705F;font-weight:700">13.4%</td><td class="td-val" style="color:#2B3440;font-weight:500">3.4%</td></tr>
         </tbody>
       </table>
       <div class="tdzial-cel">cel: 12% · lista 07.12.2026 · *T32–T33 = przerwa urlopowa, abs. ~82%, choroba ~3,5%</div>
@@ -216,9 +215,9 @@
     <div class="zt-row zt-th"><span>Dział</span><span class="zt-num">UoP</span><span class="zt-num">Agencja</span><span class="zt-num">Abs. T49</span><span>Średnio w tygodniu</span><span class="zt-num zt-dost">Dostępni</span></div>
     <div id="zt-rows"></div>
     <div class="legend" style="margin-top:8px">
-      <span><span class="dot" style="background:#5BAA4A"></span>Obecni UoP</span>
-      <span><span class="dot" style="background:#F2A33A"></span>Nieobecni UoP (absencja T49)</span>
-      <span><span class="dot" style="background:#9B7FCC"></span>Agencja / zlecenia</span>
+      <span><span class="dot" style="background:#419548"></span>Obecni UoP</span>
+      <span><span class="dot" style="background:#D9A39B"></span>Nieobecni UoP (absencja T49)</span>
+      <span><span class="dot" style="background:#B9DDBB"></span>Agencja / zlecenia</span>
       <span style="color:#888">Dostępni = UoP × (1 − absencja) + agencja · absencja liczona tylko dla UoP</span>
     </div>
   </div>
@@ -231,12 +230,12 @@
 
 <script>
 const gc="rgba(0,0,0,0.06)", tc="#999";
-function barCol(p){return p>=25?"#E24B4A":p>=15?"#EF9F27":p>=12?"#FFD966":"#70AD47";}
+function barCol(p){return p>=15?"#B5443A":p>12?"#E0A096":"#419548";}
 
 // Absencja wg działu
 [{name:"Spawalnia",pct:19.7},{name:"Obróbka skrawaniem",pct:18.8},{name:"Roboty spawalnicze",pct:15.8},
  {name:"Logistyka",pct:16.2},{name:"Montaż",pct:13.6},{name:"Malarnia",pct:11.0},{name:"OWP",pct:8.8}
-].forEach(d=>{
+].sort((a,b)=>b.pct-a.pct).forEach(d=>{
   const w=(d.pct/22*100).toFixed(1);
   document.getElementById("bary-dzial").innerHTML+=`<div class="bar-row">
     <span class="bar-name">${d.name}</span>
@@ -253,10 +252,10 @@ function barCol(p){return p>=25?"#E24B4A":p>=15?"#EF9F27":p>=12?"#FFD966":"#70AD
   document.getElementById("bary-koszt").innerHTML+=`<div class="bar-row">
     <span class="bar-name">${d.name}</span>
     <div class="bar-track">
-      <div class="bar-seg" style="width:${wC}%;background:#6B3FA0"></div>
-      <div class="bar-seg" style="width:${wK}%;background:#E8337C"></div>
+      <div class="bar-seg" style="width:${wC}%;background:#2E6B35"></div>
+      <div class="bar-seg" style="width:${wK}%;background:#7DB882"></div>
     </div>
-    <span class="bar-val" style="min-width:78px;font-weight:600;color:#6B3FA0">${(d.chz+d.kw).toLocaleString("pl-PL")} zł</span></div>`;
+    <span class="bar-val" style="min-width:78px;font-weight:600;color:#1F2A24">${(d.chz+d.kw).toLocaleString("pl-PL")} zł</span></div>`;
 });
 
 // Trend
@@ -265,35 +264,35 @@ new Chart(document.getElementById("trendChart"),{type:"line",
     datasets:[
       {label:"Absencja %",
        data:[23.4,12.9,12.2,15.1,12.6,12.9,14.5,51.8,13.6,14.3,15.3,13.1],
-       borderColor:"#C0392B",borderWidth:2.5,
-       backgroundColor:"rgba(192,57,43,0.07)",fill:true,tension:0.35,
-       pointRadius:[7,7,7,7,7,7,7,5,7,7,7,7],
-       pointBackgroundColor:["#C0392B","#C0392B","#70AD47","#C0392B","#C0392B","#C0392B","#FFD966","#AAAAAA","#FFD966","#FFD966","#C0392B","#FFD966"],
+       borderColor:"#2E6B35",borderWidth:2.5,
+       backgroundColor:"rgba(46,107,53,0.07)",fill:true,tension:0.35,
+       pointRadius:[5,5,5,5,5,5,5,4,5,5,5,5],
+       pointBackgroundColor:["#B5443A","#B5443A","#B5443A","#B5443A","#B5443A","#B5443A","#B5443A","#C3C8CE","#B5443A","#B5443A","#B5443A","#B5443A"],
        pointBorderColor:"#fff",pointBorderWidth:2,
        pointStyle:"circle",order:1},
       {label:"Choroba %",
        data:[7.0,6.0,5.6,7.0,6.8,8.3,7.6,4.2,7.0,7.5,8.3,7.3],
-       borderColor:"#E67E22",borderWidth:2,borderDash:[6,3],
+       borderColor:"#7DB882",borderWidth:2,borderDash:[6,3],
        fill:false,tension:0.35,
-       pointRadius:[6,6,6,6,6,6,6,5,6,6,6,6],
-       pointBackgroundColor:["#C0392B","#70AD47","#70AD47","#C0392B","#C0392B","#C0392B","#C0392B","#AAAAAA","#70AD47","#C0392B","#C0392B","#C0392B"],
+       pointRadius:[4,4,4,4,4,4,4,3,4,4,4,4],
+       pointBackgroundColor:["#B5443A","#7DB882","#7DB882","#B5443A","#B5443A","#B5443A","#B5443A","#C3C8CE","#B5443A","#B5443A","#B5443A","#B5443A"],
        pointBorderColor:"#fff",pointBorderWidth:2,
        pointStyle:"rectRot",order:2},
       {label:"Absencja % cze 🔮",
        data:[null,null,null,null,null,null,null,null,null,null,null,null],
-       borderColor:"#9B7FCC",borderDash:[5,4],borderWidth:2,
+       borderColor:"#B9DDBB",borderDash:[5,4],borderWidth:2,
        fill:false,tension:0,
        pointRadius:[0,0,0,0,0,0,0,0,0,0,0,0],
-       pointBackgroundColor:"#9B7FCC",
+       pointBackgroundColor:"#B9DDBB",
        pointBorderColor:"#fff",pointBorderWidth:2,
        pointStyle:"triangle",order:1},
       {label:"Cel absencji 12%",
        data:[12,12,12,12,12,12,12,12,12,12,12,12],
-       borderColor:"rgba(70,162,71,0.7)",borderWidth:1.5,borderDash:[4,3],
+       borderColor:"rgba(107,119,133,0.7)",borderWidth:1.5,borderDash:[4,3],
        pointRadius:0,fill:false,tension:0,order:0},
       {label:"Cel choroby 6%",
        data:[6,6,6,6,6,6,6,6,6,6,6,6],
-       borderColor:"rgba(70,162,71,0.5)",borderWidth:1,borderDash:[3,3],
+       borderColor:"rgba(107,119,133,0.45)",borderWidth:1,borderDash:[3,3],
        pointRadius:0,fill:false,tension:0,order:0},
     ]},
   options:{responsive:true,maintainAspectRatio:false,
@@ -306,7 +305,7 @@ new Chart(document.getElementById("trendChart"),{type:"line",
 new Chart(document.getElementById("donut"),{type:"doughnut",
   data:{labels:["Urlop wypoczynkowy","Choroba CHZ","Choroba ZUS","Krew (KW)","Pozostałe"],
     datasets:[{data:[3966,2485,1942,625,990],
-      backgroundColor:["#3A7BD5","#8B0000","#E24B4A","#E67E22","#95A5A6"],
+      backgroundColor:["#2E6B35","#419548","#7DB882","#B9DDBB","#E1E5EA"],
       borderWidth:2,borderColor:"#ffffff"}]},
   options:{responsive:true,maintainAspectRatio:false,cutout:"62%",
     plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed} dni`}}}}
@@ -319,10 +318,10 @@ const wDaty=["1–2 sty (skrócony)","5–9 sty","12–16 sty","19–23 sty","26
 new Chart(document.getElementById("weekChart"),{type:"bar",
   data:{labels:wLabels,datasets:[
     {type:"line",label:"Cel 12%",data:wLabels.map(()=>12),
-     borderColor:"#185FA5",borderWidth:2,borderDash:[6,4],
+     borderColor:"#1F2A24",borderWidth:1.5,borderDash:[6,4],
      pointRadius:0,fill:false,tension:0,order:0},
     {label:"Absencja %",data:wVals,
-    backgroundColor:wVals.map((v,i)=>(i===0||i===17||i===22||i===31||i===32||i===45)?"#CCCCCC":barCol(v)),
+    backgroundColor:wVals.map((v,i)=>(i===0||i===17||i===22||i===31||i===32||i===45)?"#C3C8CE":barCol(v)),
     borderRadius:3,borderSkipped:false}]},
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{display:false},tooltip:{callbacks:{
@@ -330,13 +329,13 @@ new Chart(document.getElementById("weekChart"),{type:"bar",
       label:c=>` Absencja: ${c.parsed.y.toFixed(1)}%${c.dataIndex===0?" — skrócony tydzień (2 dni)":c.dataIndex===17?" — skrócony tydzień (4 dni, 1.05 = święto)":c.dataIndex===22?" — skrócony tydzień (3 dni, Boże Ciało)":c.dataIndex===45?" — skrócony tydzień (4 dni, 11.11 = święto)":""}`
     }}},
     scales:{x:{ticks:{font:{size:8.5},color:tc,maxRotation:0},grid:{display:false}},
-      y:{min:0,max:55,ticks:{callback:v=>v+"%",font:{size:10},color:tc},grid:{color:gc}}}}
+      y:{min:0,max:30,ticks:{stepSize:6,callback:v=>v+"%",font:{size:10},color:tc},grid:{color:gc}}}}
 });
 
 // ===== ZATRUDNIENIE I DOSTĘPNOŚĆ (stan na ostatni dzień tygodnia, absencja ostatniego pełnego tygodnia) =====
 const ZATR=[{"n": "Spawalnia", "uop": 95, "ag": 8, "abs": 17.7}, {"n": "Roboty spawalnicze", "uop": 24, "ag": 1, "abs": 17.5}, {"n": "Obróbka skrawaniem", "uop": 55, "ag": 0, "abs": 17.1}, {"n": "Montaż", "uop": 80, "ag": 3, "abs": 15.5}, {"n": "Malarnia", "uop": 43, "ag": 6, "abs": 11.6}, {"n": "OWP", "uop": 38, "ag": 0, "abs": 9.4}, {"n": "Logistyka", "uop": 76, "ag": 4, "abs": 3.4}];
 (function(){
-  const col=v=>v>=20?"#E24B4A":v>=15?"#EF9F27":v>=12?"#C9A227":"#70AD47";
+  const col=v=>v>=15?"#B5443A":v>12?"#C0705F":"#2B3440";
   const maxHC=Math.max(...ZATR.map(r=>r.uop+r.ag));
   let U=0,A=0,D=0,N=0;
   const row=(r,tot)=>{
@@ -344,7 +343,7 @@ const ZATR=[{"n": "Spawalnia", "uop": 95, "ag": 8, "abs": 17.7}, {"n": "Roboty s
     return `<div class="zt-row${tot?" zt-tot":""}"><span>${r.n}</span><span class="zt-num">${r.uop}</span><span class="zt-num">${r.ag||"–"}</span>`+
       `<span class="zt-num" style="color:${col(r.abs)};font-weight:700">${r.abs.toFixed(1)}%</span>`+
       `<span class="zt-track" title="Obecni UoP: ${ob.toFixed(0)} · nieobecni UoP: ${nb.toFixed(0)} · agencja: ${r.ag}">`+
-      `<span style="width:${ob*sc}%;background:#5BAA4A"></span><span style="width:${nb*sc}%;background:#F2A33A"></span><span style="width:${r.ag*sc}%;background:#9B7FCC"></span></span>`+
+      `<span style="width:${ob*sc}%;background:#419548"></span><span style="width:${nb*sc}%;background:#D9A39B"></span><span style="width:${r.ag*sc}%;background:#B9DDBB"></span></span>`+
       `<span class="zt-dost"><strong>${Math.round(d)}</strong> <small>/ ${hc}</small></span></div>`;
   };
   let h="";
